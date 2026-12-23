@@ -1,0 +1,1192 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="QR Code Generator gratis Bahasa Indonesia: buat QR untuk link, teks, WiFi, WhatsApp, email, telepon, dan SMS. Unduh PNG ukuran besar dan SVG." />
+<link rel="icon" href="data:," />
+<title>QR Code Generator — Link, WiFi, WhatsApp, Email, Telepon, SMS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    color-scheme: light dark;
+    --bg:#e9f1ee;
+    --bg-grad:#dcebe4;
+    --surface:#ffffff;
+    --surface-2:#f2f7f5;
+    --ink:#10231f;
+    --muted:#4d6660;
+    --line:#cfe0da;
+    --primary:#0b7a6e;
+    --primary-dark:#075e54;
+    --primary-ink:#ffffff;
+    --accent:#f2b33d;
+    --accent-ink:#3a2a05;
+    --danger:#b42318;
+    --warn-bg:#fff4d6;
+    --warn-ink:#6b4e00;
+    --ok-bg:#dcf2e8;
+    --shadow:0 10px 30px rgba(6,63,58,.10);
+    --radius:18px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0b1614;
+      --bg-grad:#0e201c;
+      --surface:#14231f;
+      --surface-2:#1a2c27;
+      --ink:#e9f4f0;
+      --muted:#a7c2ba;
+      --line:#2a423b;
+      --primary:#14b8a0;
+      --primary-dark:#0d9488;
+      --primary-ink:#04211c;
+      --accent:#f2b33d;
+      --accent-ink:#3a2a05;
+      --danger:#ff8a7a;
+      --warn-bg:#3a2f10;
+      --warn-ink:#ffd97a;
+      --ok-bg:#12362c;
+      --shadow:0 10px 30px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  [hidden]{display:none !important}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    background:linear-gradient(180deg,var(--bg-grad),var(--bg) 320px);
+    color:var(--ink);
+    line-height:1.55;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  .wrap{max-width:1120px;margin:0 auto;padding:0 16px 48px}
+  .ic{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .ic.sm{width:16px;height:16px}
+
+  /* ---------- Hero ---------- */
+  .hero{padding:34px 0 20px;text-align:center}
+  .hero .pill{
+    display:inline-flex;align-items:center;gap:7px;
+    background:var(--surface);border:1px solid var(--line);border-radius:999px;
+    padding:6px 14px;font-size:.82rem;font-weight:700;color:var(--primary-dark);
+  }
+  @media (prefers-color-scheme:dark){.hero .pill{color:var(--primary)}}
+  .hero h1{margin:14px 0 8px;font-size:clamp(1.7rem,5.4vw,2.6rem);line-height:1.15;font-weight:800;letter-spacing:-.02em}
+  .hero h1 .hl{color:var(--primary);white-space:nowrap}
+  .hero p{margin:0 auto;max-width:640px;color:var(--muted);font-size:1rem}
+  .privacy-line{
+    margin:16px auto 0;max-width:640px;display:flex;gap:10px;align-items:flex-start;text-align:left;
+    background:var(--ok-bg);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:.92rem;
+  }
+  .privacy-line .ic{color:var(--primary);margin-top:2px}
+
+  /* ---------- Layout ---------- */
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+  .tool{display:grid;grid-template-columns:1fr;gap:16px;align-items:start}
+  @media (min-width:920px){
+    .tool{grid-template-columns:minmax(0,1.25fr) minmax(320px,.85fr)}
+    .preview{position:sticky;top:16px}
+  }
+  .controls{padding:18px}
+  .preview{padding:18px;text-align:center}
+  h2{font-size:1.15rem;margin:0 0 12px;font-weight:800}
+  .section{margin-top:26px;padding:20px}
+  .section h2{font-size:1.3rem}
+  .muted{color:var(--muted)}
+  .small{font-size:.88rem}
+
+  /* ---------- Tabs ---------- */
+  .tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:18px}
+  @media (min-width:640px){.tabs{grid-template-columns:repeat(6,1fr)}}
+  .tab{
+    appearance:none;border:1.5px solid var(--line);background:var(--surface-2);color:var(--ink);
+    border-radius:14px;padding:12px 4px;min-height:64px;cursor:pointer;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;
+    font:inherit;font-size:.86rem;font-weight:700;
+  }
+  .tab .ic{width:22px;height:22px}
+  .tab[aria-selected="true"]{background:var(--primary);border-color:var(--primary);color:var(--primary-ink)}
+  .tab:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{
+    outline:3px solid var(--accent);outline-offset:2px;
+  }
+
+  /* ---------- Form ---------- */
+  .panel[hidden]{display:none}
+  label.field{display:block;margin-bottom:14px;font-weight:700;font-size:.95rem}
+  label.field .hint{display:block;font-weight:500;color:var(--muted);font-size:.85rem;margin-top:4px}
+  input[type="text"],input[type="tel"],input[type="email"],input[type="password"],input[type="url"],textarea,select{
+    width:100%;margin-top:6px;padding:13px 14px;min-height:50px;
+    border:1.5px solid var(--line);border-radius:12px;background:var(--surface-2);color:var(--ink);
+    font:inherit;font-size:1rem;font-weight:500;
+  }
+  textarea{resize:vertical;min-height:56px}
+  .input-row{display:flex;gap:8px;align-items:stretch}
+  .input-row input{flex:1;min-width:0}
+  .icon-btn{
+    appearance:none;border:1.5px solid var(--line);background:var(--surface-2);color:var(--ink);
+    border-radius:12px;min-width:52px;min-height:50px;margin-top:6px;cursor:pointer;
+    display:inline-flex;align-items:center;justify-content:center;
+  }
+  .check{
+    display:flex;gap:11px;align-items:center;padding:12px 14px;margin-bottom:14px;
+    border:1.5px solid var(--line);border-radius:12px;background:var(--surface-2);
+    font-weight:700;cursor:pointer;min-height:52px;
+  }
+  .check input{width:22px;height:22px;accent-color:var(--primary);flex:none;margin:0}
+  .check .hint{display:block;font-weight:500;color:var(--muted);font-size:.84rem}
+  .example-btn{
+    appearance:none;border:1.5px dashed var(--primary);background:transparent;color:var(--primary-dark);
+    border-radius:999px;padding:10px 16px;min-height:44px;cursor:pointer;font:inherit;font-weight:700;font-size:.9rem;
+    display:inline-flex;align-items:center;gap:7px;
+  }
+  @media (prefers-color-scheme:dark){.example-btn{color:var(--primary)}}
+  .formatted{font-size:.88rem;color:var(--muted);margin:-6px 0 14px;min-height:1.3em}
+  .formatted b{color:var(--ink)}
+
+  /* ---------- Customization ---------- */
+  .custom{border-top:1px solid var(--line);margin-top:20px;padding-top:18px}
+  .color-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:16px}
+  .color-row .lbl{font-weight:700;min-width:104px}
+  .swatches{display:flex;gap:8px;flex-wrap:wrap}
+  .swatch{
+    width:40px;height:40px;border-radius:12px;border:2px solid var(--line);cursor:pointer;padding:0;appearance:none;
+  }
+  .swatch.active{border-color:var(--accent);box-shadow:0 0 0 2px var(--surface),0 0 0 5px var(--accent)}
+  .color-pick{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:.9rem}
+  input[type="color"]{
+    width:52px;height:44px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface-2);
+    padding:4px;cursor:pointer;
+  }
+  .grid2{display:grid;grid-template-columns:1fr;gap:0 14px}
+  @media (min-width:560px){.grid2{grid-template-columns:1fr 1fr}}
+
+  /* ---------- Preview ---------- */
+  .qr-stage{
+    border-radius:16px;padding:14px;margin-bottom:14px;
+    background:var(--surface-2);
+    border:1px solid var(--line);
+  }
+  #qrCanvas{width:min(320px,100%);height:auto;display:block;margin:0 auto;border-radius:6px}
+  .qr-empty{
+    min-height:260px;display:flex;flex-direction:column;gap:10px;align-items:center;justify-content:center;
+    color:var(--muted);font-weight:600;padding:20px;
+  }
+  .qr-empty .ic{width:52px;height:52px;opacity:.55}
+  .alert{border-radius:12px;padding:11px 14px;font-size:.9rem;font-weight:600;text-align:left;margin:0 0 12px}
+  .alert.warn{background:var(--warn-bg);color:var(--warn-ink)}
+  .alert.err{background:var(--warn-bg);color:var(--danger)}
+  .payload-box{
+    text-align:left;background:var(--surface-2);border:1px solid var(--line);border-radius:12px;
+    padding:11px 13px;margin-bottom:14px;word-break:break-all;
+  }
+  .payload-box .cap{font-size:.78rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+  .payload-box code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.86rem}
+  .actions{display:grid;gap:10px}
+  .actions .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .btn{
+    appearance:none;border:none;cursor:pointer;font:inherit;font-weight:800;
+    border-radius:14px;padding:14px 16px;min-height:54px;font-size:1rem;
+    display:inline-flex;align-items:center;justify-content:center;gap:9px;text-decoration:none;
+  }
+  .btn.primary{background:var(--primary);color:var(--primary-ink)}
+  .btn.primary:active{background:var(--primary-dark)}
+  .btn.accent{background:var(--accent);color:var(--accent-ink)}
+  .btn.ghost{background:var(--surface-2);color:var(--ink);border:1.5px solid var(--line)}
+  .btn:disabled{opacity:.45;cursor:not-allowed}
+  .preview .privacy-note{margin:14px 0 0;font-size:.85rem;color:var(--muted);display:flex;gap:8px;text-align:left}
+  .preview .privacy-note .ic{color:var(--primary);margin-top:1px}
+
+  /* ---------- History ---------- */
+  .hist-head{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+  .hist-head h2{margin:0;display:flex;align-items:center;gap:9px}
+  .btn.small-btn{min-height:44px;padding:9px 14px;font-size:.9rem;border-radius:12px}
+  #historyList{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:10px}
+  #historyList li{
+    display:flex;flex-wrap:wrap;gap:10px;align-items:center;
+    border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--surface-2);
+  }
+  .badge{
+    background:var(--primary);color:var(--primary-ink);font-size:.76rem;font-weight:800;
+    border-radius:999px;padding:3px 10px;white-space:nowrap;
+  }
+  .hist-main{flex:1;min-width:160px}
+  .hist-label{font-weight:700;word-break:break-word}
+  .hist-date{font-size:.82rem;color:var(--muted)}
+  .hist-actions{display:flex;gap:8px}
+  .hist-actions .btn{min-height:44px;padding:9px 13px;font-size:.88rem;border-radius:11px}
+  .hist-actions .del{color:var(--danger)}
+
+  /* ---------- Guide / FAQ / Blogspot ---------- */
+  .steps{display:grid;gap:12px;margin:0;padding:0;list-style:none;counter-reset:step}
+  @media (min-width:760px){.steps{grid-template-columns:repeat(3,1fr)}}
+  .steps li{background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:16px}
+  .steps .num{
+    width:34px;height:34px;border-radius:50%;background:var(--accent);color:var(--accent-ink);
+    display:flex;align-items:center;justify-content:center;font-weight:800;margin-bottom:9px;
+  }
+  .steps b{display:block;margin-bottom:4px}
+  .steps p{margin:0;color:var(--muted);font-size:.93rem}
+  details{border:1px solid var(--line);border-radius:14px;background:var(--surface-2);margin-bottom:10px}
+  summary{cursor:pointer;font-weight:700;padding:15px 16px;min-height:52px;list-style:none}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";float:right;font-weight:800;color:var(--primary)}
+  details[open ] summary::after{content:"–"}
+  details p{margin:0;padding:0 16px 16px;color:var(--muted)}
+  .blog-steps{margin:0 0 16px;padding-left:22px;color:var(--muted)}
+  .blog-steps li{margin-bottom:7px}
+  .blog-steps b{color:var(--ink)}
+  code.inline{font-family:ui-monospace,Menlo,Consolas,monospace;background:var(--surface-2);border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:.88em;word-break:break-all}
+  #iframeCode{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.84rem}
+  .blog-actions{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 16px}
+  footer{text-align:center;color:var(--muted);font-size:.9rem;padding:28px 0 6px}
+  footer a{color:var(--primary-dark);font-weight:700}
+  @media (prefers-color-scheme:dark){footer a{color:var(--primary)}}
+
+  #toast{
+    position:fixed;left:50%;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    transform:translate(-50%,16px);opacity:0;pointer-events:none;transition:.25s ease;
+    background:var(--ink);color:var(--bg);font-weight:700;font-size:.94rem;
+    border-radius:999px;padding:12px 20px;max-width:min(92vw,480px);text-align:center;z-index:50;
+    box-shadow:0 12px 30px rgba(0,0,0,.28);
+  }
+  #toast.show{opacity:1;transform:translate(-50%,0)}
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    #toast{transition:none}
+  }
+
+  /* ---------- Embed mode (?embed=1): hanya alatnya ---------- */
+  body.embed .hero,body.embed .history-sec,body.embed .guide-sec,
+  body.embed .faq-sec,body.embed .blogspot-sec,body.embed footer{display:none}
+  body.embed .wrap{padding:10px 10px 20px}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol>
+    <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+    <symbol id="i-sms" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></symbol>
+    <symbol id="i-qr" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM21 14v.01M14 21v.01M18 18h3v3h-3z"/></symbol>
+    <symbol id="i-save" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></symbol>
+  </defs>
+</svg>
+
+<div class="wrap">
+
+  <header class="hero">
+    <span class="pill"><svg class="ic sm"><use href="#i-qr"/></svg> Gratis &middot; Tanpa daftar &middot; Langsung jadi</span>
+    <h1>Buat <span class="hl">QR Code</span> dalam Hitungan Detik</h1>
+    <p>QR untuk link, teks, WiFi, WhatsApp, email, telepon, dan SMS. Atur warna dan bingkainya, lalu unduh sebagai PNG ukuran besar atau SVG untuk dicetak.</p>
+    <p class="privacy-line">
+      <svg class="ic"><use href="#i-lock"/></svg>
+      <span><b>Privasi aman:</b> semua QR dibuat langsung di browser HP atau komputermu. Password WiFi dan isi QR <b>tidak dikirim ke server mana pun</b>.</span>
+    </p>
+  </header>
+
+  <main>
+  <section class="tool" id="alat" aria-label="Alat QR Code Generator">
+
+    <div class="controls card">
+      <div class="tabs" role="tablist" aria-label="Jenis QR Code">
+        <button type="button" class="tab" role="tab" data-type="link" aria-selected="true"><svg class="ic"><use href="#i-link"/></svg>Link/Teks</button>
+        <button type="button" class="tab" role="tab" data-type="wifi" aria-selected="false"><svg class="ic"><use href="#i-wifi"/></svg>WiFi</button>
+        <button type="button" class="tab" role="tab" data-type="wa" aria-selected="false"><svg class="ic"><use href="#i-chat"/></svg>WhatsApp</button>
+        <button type="button" class="tab" role="tab" data-type="email" aria-selected="false"><svg class="ic"><use href="#i-mail"/></svg>Email</button>
+        <button type="button" class="tab" role="tab" data-type="tel" aria-selected="false"><svg class="ic"><use href="#i-phone"/></svg>Telepon</button>
+        <button type="button" class="tab" role="tab" data-type="sms" aria-selected="false"><svg class="ic"><use href="#i-sms"/></svg>SMS</button>
+      </div>
+
+      <!-- Link / Teks -->
+      <div class="panel" data-panel="link">
+        <label class="field">Link atau teks
+          <textarea id="linkText" rows="3" placeholder="Contoh: https://devxyz123.blogspot.com">https://devxyz123.blogspot.com</textarea>
+          <span class="hint">Tempel alamat website, link Google Maps, link YouTube, atau teks bebas. Kalau menulis alamat tanpa <b>https://</b>, akan ditambahkan otomatis.</span>
+        </label>
+        <p class="formatted hint-dynamic" id="linkCount"></p>
+        <button type="button" class="example-btn" data-example="link"><svg class="ic sm"><use href="#i-check"/></svg>Pakai contoh isi</button>
+      </div>
+
+      <!-- WiFi -->
+      <div class="panel" data-panel="wifi" hidden>
+        <label class="field">Nama WiFi (SSID)
+          <input type="text" id="wifiSsid" placeholder="Contoh: WiFi Rumah Saya" autocomplete="off" />
+          <span class="hint">Tulis persis seperti nama WiFi yang muncul di HP, termasuk huruf besar/kecilnya.</span>
+        </label>
+        <label class="field">Password WiFi
+          <span class="input-row">
+            <input type="password" id="wifiPass" placeholder="Password WiFi kamu" autocomplete="off" />
+            <button type="button" class="icon-btn" id="togglePass" aria-label="Tampilkan atau sembunyikan password"><svg class="ic"><use href="#i-eye"/></svg></button>
+          </span>
+          <span class="hint">Password hanya dipakai di browser ini untuk membuat QR, tidak dikirim ke mana-mana.</span>
+        </label>
+        <label class="field">Jenis keamanan
+          <select id="wifiSecurity">
+            <option value="WPA" selected>WPA / WPA2 (paling umum)</option>
+            <option value="WEP">WEP (WiFi lama)</option>
+            <option value="nopass">Tanpa password (terbuka)</option>
+          </select>
+        </label>
+        <label class="check">
+          <input type="checkbox" id="wifiHidden" />
+          <span>WiFi tersembunyi<span class="hint">Centang kalau nama WiFi tidak disiarkan (hidden SSID).</span></span>
+        </label>
+        <button type="button" class="example-btn" data-example="wifi"><svg class="ic sm"><use href="#i-check"/></svg>Pakai contoh isi</button>
+      </div>
+
+      <!-- WhatsApp -->
+      <div class="panel" data-panel="wa" hidden>
+        <label class="field">Nomor WhatsApp
+          <input type="tel" id="waNumber" placeholder="Contoh: 0812 3456 7890" inputmode="tel" autocomplete="off" />
+          <span class="hint">Boleh mulai dengan 08, otomatis diubah ke format internasional 62.</span>
+        </label>
+        <p class="formatted hint-dynamic" id="waFormatted"></p>
+        <label class="field">Pesan otomatis (boleh kosong)
+          <textarea id="waMessage" rows="3" placeholder="Contoh: Halo, saya ingin bertanya tentang produk Anda."></textarea>
+          <span class="hint">Pesan ini sudah terisi saat orang membuka chat WhatsApp kamu.</span>
+        </label>
+        <button type="button" class="example-btn" data-example="wa"><svg class="ic sm"><use href="#i-check"/></svg>Pakai contoh isi</button>
+      </div>
+
+      <!-- Email -->
+      <div class="panel" data-panel="email" hidden>
+        <label class="field">Alamat email tujuan
+          <input type="email" id="emailTo" placeholder="Contoh: nama@email.com" autocomplete="off" />
+        </label>
+        <label class="field">Subjek (boleh kosong)
+          <input type="text" id="emailSubject" placeholder="Contoh: Pertanyaan tentang layanan" />
+        </label>
+        <label class="field">Isi email (boleh kosong)
+          <textarea id="emailBody" rows="3" placeholder="Tulis isi email yang sudah terisi otomatis."></textarea>
+        </label>
+        <button type="button" class="example-btn" data-example="email"><svg class="ic sm"><use href="#i-check"/></svg>Pakai contoh isi</button>
+      </div>
+
+      <!-- Telepon -->
+      <div class="panel" data-panel="tel" hidden>
+        <label class="field">Nomor telepon
+          <input type="tel" id="telNumber" placeholder="Contoh: 0812 3456 7890" inputmode="tel" autocomplete="off" />
+          <span class="hint">Saat QR dipindai, HP langsung menawarkan untuk menelepon nomor ini.</span>
+        </label>
+        <p class="formatted hint-dynamic" id="telFormatted"></p>
+        <button type="button" class="example-btn" data-example="tel"><svg class="ic sm"><use href="#i-check"/></svg>Pakai contoh isi</button>
+      </div>
+
+      <!-- SMS -->
+      <div class="panel" data-panel="sms" hidden>
+        <label class="field">Nomor tujuan SMS
+          <input type="tel" id="smsNumber" placeholder="Contoh: 0812 3456 7890" inputmode="tel" autocomplete="off" />
+        </label>
+        <p class="formatted hint-dynamic" id="smsFormatted"></p>
+        <label class="field">Isi SMS (boleh kosong)
+          <textarea id="smsMessage" rows="3" placeholder="Contoh: Halo, saya ingin memesan."></textarea>
+        </label>
+        <button type="button" class="example-btn" data-example="sms"><svg class="ic sm"><use href="#i-check"/></svg>Pakai contoh isi</button>
+      </div>
+
+      <!-- Tampilan -->
+      <div class="custom">
+        <h2>Tampilan QR</h2>
+
+        <div class="color-row">
+          <span class="lbl">Warna QR</span>
+          <span class="swatches" id="fgSwatches">
+            <button type="button" class="swatch" data-fg="#111111" style="background:#111111" aria-label="Warna QR hitam"></button>
+            <button type="button" class="swatch" data-fg="#0b7a6e" style="background:#0b7a6e" aria-label="Warna QR hijau teal"></button>
+            <button type="button" class="swatch" data-fg="#1d4ed8" style="background:#1d4ed8" aria-label="Warna QR biru"></button>
+            <button type="button" class="swatch" data-fg="#15803d" style="background:#15803d" aria-label="Warna QR hijau"></button>
+            <button type="button" class="swatch" data-fg="#7c3aed" style="background:#7c3aed" aria-label="Warna QR ungu"></button>
+            <button type="button" class="swatch" data-fg="#9f1239" style="background:#9f1239" aria-label="Warna QR merah marun"></button>
+            <button type="button" class="swatch" data-fg="#92400e" style="background:#92400e" aria-label="Warna QR cokelat"></button>
+          </span>
+          <label class="color-pick"><input type="color" id="fgColor" value="#111111" aria-label="Pilih warna QR sendiri" /><span id="fgHex">#111111</span></label>
+        </div>
+
+        <div class="color-row">
+          <span class="lbl">Warna latar</span>
+          <span class="swatches" id="bgSwatches">
+            <button type="button" class="swatch" data-bg="#ffffff" style="background:#ffffff" aria-label="Latar putih"></button>
+            <button type="button" class="swatch" data-bg="#fef3c7" style="background:#fef3c7" aria-label="Latar kuning muda"></button>
+            <button type="button" class="swatch" data-bg="#dbeafe" style="background:#dbeafe" aria-label="Latar biru muda"></button>
+            <button type="button" class="swatch" data-bg="#dcfce7" style="background:#dcfce7" aria-label="Latar hijau muda"></button>
+            <button type="button" class="swatch" data-bg="#fce7f3" style="background:#fce7f3" aria-label="Latar merah muda"></button>
+            <button type="button" class="swatch" data-bg="#111827" style="background:#111827" aria-label="Latar gelap"></button>
+          </span>
+          <label class="color-pick"><input type="color" id="bgColor" value="#ffffff" aria-label="Pilih warna latar sendiri" /><span id="bgHex">#FFFFFF</span></label>
+        </div>
+
+        <label class="check">
+          <input type="checkbox" id="bgTransparent" />
+          <span>Latar transparan<span class="hint">Untuk ditempel di desain sendiri. Pastikan latar akhirnya terang dan kontras.</span></span>
+        </label>
+
+        <div class="grid2">
+          <label class="field">Ukuran unduhan PNG
+            <select id="sizeSelect">
+              <option value="512">512 px — kecil, untuk chat</option>
+              <option value="1024" selected>1024 px — disarankan</option>
+              <option value="2048">2048 px — besar, untuk cetak</option>
+            </select>
+          </label>
+          <label class="field">Tingkat koreksi error
+            <select id="eccSelect">
+              <option value="L">Rendah (L) — QR lebih renggang</option>
+              <option value="M" selected>Sedang (M) — disarankan</option>
+              <option value="Q">Tinggi (Q) — lebih tahan rusak</option>
+              <option value="H">Sangat tinggi (H) — paling tahan</option>
+            </select>
+            <span class="hint">Makin tinggi, QR makin rapat tapi tetap terbaca walau sebagian rusak/tertutup.</span>
+          </label>
+        </div>
+
+        <label class="check">
+          <input type="checkbox" id="showCaption" checked />
+          <span>Tampilkan teks di bawah QR<span class="hint">Misalnya ajakan memindai atau nama toko kamu.</span></span>
+        </label>
+        <div class="grid2">
+          <label class="field">Teks di bawah QR
+            <input type="text" id="captionText" value="PINDAI SAYA" maxlength="40" placeholder="Contoh: PINDAI SAYA" />
+          </label>
+          <label class="field">Gaya bingkai
+            <select id="frameStyle">
+              <option value="banner" selected>Pita warna di bawah</option>
+              <option value="box">Bingkai kotak</option>
+              <option value="none">Tanpa bingkai</option>
+            </select>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <aside class="preview card" aria-label="Pratinjau QR Code">
+      <h2>Pratinjau QR</h2>
+      <div class="qr-stage">
+        <canvas id="qrCanvas" width="640" height="640" aria-label="Gambar QR Code hasil buatanmu"></canvas>
+        <div class="qr-empty" id="qrEmpty" hidden>
+          <svg class="ic"><use href="#i-qr"/></svg>
+          <span id="qrEmptyText">Isi formulir di samping, QR akan muncul di sini.</span>
+        </div>
+      </div>
+      <p class="alert err" id="qrError" hidden></p>
+      <p class="alert warn" id="contrastWarn" hidden>Kontras warna QR dan latar terlalu rendah. QR mungkin sulit dipindai — pilih warna yang lebih berbeda, misalnya QR gelap di latar terang.</p>
+
+      <div class="payload-box">
+        <div class="cap">Isi QR</div>
+        <code id="payloadText">—</code>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn primary" id="downloadPng"><svg class="ic"><use href="#i-download"/></svg>Unduh PNG</button>
+        <div class="row2">
+          <button type="button" class="btn accent" id="downloadSvg"><svg class="ic"><use href="#i-download"/></svg>Unduh SVG</button>
+          <button type="button" class="btn ghost" id="copyPayload"><svg class="ic"><use href="#i-copy"/></svg>Salin Isi QR</button>
+        </div>
+        <button type="button" class="btn ghost" id="saveHistory"><svg class="ic"><use href="#i-save"/></svg>Simpan ke Riwayat</button>
+      </div>
+
+      <p class="privacy-note">
+        <svg class="ic sm"><use href="#i-lock"/></svg>
+        <span>QR dibuat 100% di browser ini. Password WiFi tidak pernah dikirim ke server, dan tidak disimpan di riwayat.</span>
+      </p>
+    </aside>
+  </section>
+
+  <section class="section card history-sec" aria-label="Riwayat QR terakhir">
+    <div class="hist-head">
+      <h2><svg class="ic"><use href="#i-clock"/></svg>Riwayat QR Terakhir</h2>
+      <button type="button" class="btn ghost small-btn" id="clearHistory"><svg class="ic sm"><use href="#i-trash"/></svg>Hapus Semua</button>
+    </div>
+    <p class="muted small" style="margin:10px 0 0">QR yang kamu unduh atau simpan muncul di sini, tersimpan hanya di perangkat ini (maksimal 12 terakhir). Password WiFi tidak ikut disimpan — saat memakai lagi, password perlu dimasukkan ulang.</p>
+    <p class="muted" id="historyEmpty" style="margin:14px 0 0">Belum ada riwayat. Buat QR lalu tekan <b>Unduh PNG</b> atau <b>Simpan ke Riwayat</b>.</p>
+    <ul id="historyList"></ul>
+  </section>
+
+  <section class="section card guide-sec" aria-label="Panduan cara pakai">
+    <h2>Cara Pakai</h2>
+    <ol class="steps">
+      <li><span class="num">1</span><b>Pilih jenis QR</b><p>Link/Teks, WiFi, WhatsApp, Email, Telepon, atau SMS, lalu isi formulirnya. Belum punya ide? Tekan tombol contoh isi.</p></li>
+      <li><span class="num">2</span><b>Atur tampilannya</b><p>Pratinjau QR berubah langsung saat kamu mengetik. Ganti warna, latar, ukuran, koreksi error, dan teks di bawah QR sesukamu.</p></li>
+      <li><span class="num">3</span><b>Unduh dan pakai</b><p>Unduh PNG untuk dibagikan atau dicetak, atau SVG untuk desain. Selalu coba pindai QR hasil unduhan dengan HP lain sebelum dicetak banyak.</p></li>
+    </ol>
+  </section>
+
+  <section class="section card faq-sec" aria-label="Pertanyaan yang sering ditanyakan">
+    <h2>Pertanyaan Umum</h2>
+    <details>
+      <summary>Apakah QR Code ini gratis dan ada masa berlakunya?</summary>
+      <p>Gratis dan tidak ada masa berlaku. QR yang dibuat di sini berisi data langsung (link, password WiFi, nomor, dan sebagainya), bukan link perantara, jadi QR tetap berfungsi selamanya selama isinya masih berlaku — misalnya selama password WiFi belum diganti.</p>
+    </details>
+    <details>
+      <summary>Apakah password WiFi saya aman?</summary>
+      <p>Aman. QR dibuat sepenuhnya di browser HP atau komputermu; password WiFi tidak dikirim ke server mana pun dan tidak disimpan di riwayat. Tapi ingat: siapa pun yang memindai QR WiFi bisa ikut terhubung ke WiFi kamu, jadi tempel QR hanya di tempat yang memang untuk tamu atau pelanggan.</p>
+    </details>
+    <details>
+      <summary>Ukuran apa yang cocok untuk dicetak?</summary>
+      <p>Untuk stiker meja atau kartu nama, unduh PNG 1024 px sudah cukup tajam. Untuk poster atau spanduk besar, pakai 2048 px atau SVG yang tidak pecah di ukuran berapa pun. Ukuran cetak QR minimal sekitar 2 × 2 cm agar mudah dipindai, dan beri jarak kosong di sekelilingnya.</p>
+    </details>
+    <details>
+      <summary>Bolehkah QR berwarna selain hitam putih?</summary>
+      <p>Boleh, asalkan kontrasnya kuat: QR gelap di atas latar terang paling mudah dipindai. Hindari warna muda untuk QR, latar gelap dengan QR gelap, atau latar transparan di atas gambar ramai. Alat ini memberi peringatan kalau kontras warna pilihanmu terlalu rendah.</p>
+    </details>
+    <details>
+      <summary>Kenapa QR saya tidak bisa dipindai?</summary>
+      <p>Penyebab paling sering: isi terlalu panjang sehingga QR sangat rapat (persingkat teks atau turunkan koreksi error), kontras warna rendah, QR dicetak terlalu kecil, atau bingkai/teks menutupi sebagian QR. Coba pindai dari layar dulu; kalau dari layar terbaca tapi hasil cetak tidak, perbesar ukuran cetaknya.</p>
+    </details>
+    <details>
+      <summary>Apa bedanya PNG dan SVG?</summary>
+      <p>PNG adalah gambar biasa yang siap dibagikan lewat WhatsApp atau dicetak. SVG adalah gambar vektor untuk desainer: ukurannya bisa diperbesar tanpa pecah, cocok untuk banner, kemasan, dan percetakan.</p>
+    </details>
+  </section>
+
+  <section class="section card blogspot-sec" aria-label="Pasang di Blogspot">
+    <h2><svg class="ic" style="vertical-align:-3px"><use href="#i-code"/></svg> Pasang di Blogspot</h2>
+    <p class="muted" style="margin-top:0">Punya blog di Blogspot seperti <b>devxyz123.blogspot.com</b>? Pasang alat ini di halaman blog kamu dengan cara berikut:</p>
+    <ol class="blog-steps">
+      <li>Tekan <b>Unduh index.html</b> di bawah ini. File-nya satu file mandiri, tidak butuh file lain.</li>
+      <li>Upload file itu ke <b>GitHub Pages</b> (repo baru, aktifkan Pages), lalu salin link halamannya.</li>
+      <li>Tempel link GitHub Pages kamu pada kotak di bawah ini, kode iframe akan dibuat otomatis.</li>
+      <li>Di Blogger, buat <b>Halaman baru</b>, ganti mode editor ke <b>Tampilan HTML</b>, lalu tempel kode iframe-nya dan publikasikan.</li>
+    </ol>
+    <div class="blog-actions">
+      <button type="button" class="btn primary" id="downloadHtml"><svg class="ic"><use href="#i-download"/></svg>Unduh index.html</button>
+    </div>
+    <label class="field">Link GitHub Pages QR Code kamu
+      <input type="url" id="ghLink" placeholder="Contoh: https://username.github.io/qr-code-generator/" autocomplete="off" />
+      <span class="hint">Kosongkan dulu juga boleh — kode di bawah memakai placeholder <b>[LINK GITHUB QR CODE KAMU]</b> yang bisa kamu ganti sendiri nanti.</span>
+    </label>
+    <label class="field">Kode iframe untuk Blogspot
+      <textarea id="iframeCode" rows="4" readonly></textarea>
+      <span class="hint">Kode ini membuka alatnya saja (mode <code class="inline">?embed=1</code>) tanpa judul, panduan, dan panel ini, jadi pas di dalam halaman blog.</span>
+    </label>
+    <div class="blog-actions">
+      <button type="button" class="btn accent" id="copyIframe"><svg class="ic"><use href="#i-copy"/></svg>Salin Kode iframe</button>
+    </div>
+  </section>
+
+  </main>
+
+  <footer>
+    QR Code Generator &middot; dibuat untuk <a href="https://devxyz123.blogspot.com" target="_blank" rel="noopener">devxyz123.blogspot.com</a>
+  </footer>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* Pustaka QR Code: qrcode-generator oleh Kazuhiko Arase (lisensi MIT),
+   disematkan langsung di file ini agar alat berfungsi sebagai satu file mandiri. */
+var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=new Array(t),e=0;e<t;e+=1){r[e]=new Array(t);for(var n=0;n<t;n+=1)r[e][n]=null}return r}(l=4*u+17),e(0,0),e(l-7,0),e(0,l-7),i(),o(),v(t,r),7<=u&&h(t),null==n&&(n=w(u,f,c)),d(n,r)}var u=t,f=y[r],g=null,l=0,n=null,c=[],s={},e=function(t,r){for(var e=-1;e<=7;e+=1)if(!(t+e<=-1||l<=t+e))for(var n=-1;n<=7;n+=1)r+n<=-1||l<=r+n||(g[t+e][r+n]=0<=e&&e<=6&&(0==n||6==n)||0<=n&&n<=6&&(0==e||6==e)||2<=e&&e<=4&&2<=n&&n<=4)},o=function(){for(var t=8;t<l-8;t+=1)null==g[t][6]&&(g[t][6]=t%2==0);for(var r=8;r<l-8;r+=1)null==g[6][r]&&(g[6][r]=r%2==0)},i=function(){for(var t=B.getPatternPosition(u),r=0;r<t.length;r+=1)for(var e=0;e<t.length;e+=1){var n=t[r],o=t[e];if(null==g[n][o])for(var i=-2;i<=2;i+=1)for(var a=-2;a<=2;a+=1)g[n+i][o+a]=-2==i||2==i||-2==a||2==a||0==i&&0==a}},h=function(t){for(var r=B.getBCHTypeNumber(u),e=0;e<18;e+=1){var n=!t&&1==(r>>e&1);g[Math.floor(e/3)][e%3+l-8-3]=n}for(e=0;e<18;e+=1){n=!t&&1==(r>>e&1);g[e%3+l-8-3][Math.floor(e/3)]=n}},v=function(t,r){for(var e=f<<3|r,n=B.getBCHTypeInfo(e),o=0;o<15;o+=1){var i=!t&&1==(n>>o&1);o<6?g[o][8]=i:o<8?g[o+1][8]=i:g[l-15+o][8]=i}for(o=0;o<15;o+=1){i=!t&&1==(n>>o&1);o<8?g[8][l-o-1]=i:o<9?g[8][15-o-1+1]=i:g[8][15-o-1]=i}g[l-8][8]=!t},d=function(t,r){for(var e=-1,n=l-1,o=7,i=0,a=B.getMaskFunction(r),u=l-1;0<u;u-=2)for(6==u&&(u-=1);;){for(var f=0;f<2;f+=1)if(null==g[n][u-f]){var c=!1;i<t.length&&(c=1==(t[i]>>>o&1)),a(n,u-f)&&(c=!c),g[n][u-f]=c,-1==(o-=1)&&(i+=1,o=7)}if((n+=e)<0||l<=n){n-=e,e=-e;break}}},w=function(t,r,e){for(var n=b.getRSBlocks(t,r),o=M(),i=0;i<e.length;i+=1){var a=e[i];o.put(a.getMode(),4),o.put(a.getLength(),B.getLengthInBits(a.getMode(),t)),a.write(o)}var u=0;for(i=0;i<n.length;i+=1)u+=n[i].dataCount;if(o.getLengthInBits()>8*u)throw"code length overflow. ("+o.getLengthInBits()+">"+8*u+")";for(o.getLengthInBits()+4<=8*u&&o.put(0,4);o.getLengthInBits()%8!=0;)o.putBit(!1);for(;!(o.getLengthInBits()>=8*u||(o.put(236,8),o.getLengthInBits()>=8*u));)o.put(17,8);return function(t,r){for(var e=0,n=0,o=0,i=new Array(r.length),a=new Array(r.length),u=0;u<r.length;u+=1){var f=r[u].dataCount,c=r[u].totalCount-f;n=Math.max(n,f),o=Math.max(o,c),i[u]=new Array(f);for(var g=0;g<i[u].length;g+=1)i[u][g]=255&t.getBuffer()[g+e];e+=f;var l=B.getErrorCorrectPolynomial(c),h=C(i[u],l.getLength()-1).mod(l);a[u]=new Array(l.getLength()-1);for(g=0;g<a[u].length;g+=1){var s=g+h.getLength()-a[u].length;a[u][g]=0<=s?h.getAt(s):0}}var v=0;for(g=0;g<r.length;g+=1)v+=r[g].totalCount;var d=new Array(v),w=0;for(g=0;g<n;g+=1)for(u=0;u<r.length;u+=1)g<i[u].length&&(d[w]=i[u][g],w+=1);for(g=0;g<o;g+=1)for(u=0;u<r.length;u+=1)g<a[u].length&&(d[w]=a[u][g],w+=1);return d}(o,n)};s.addData=function(t,r){var e=null;switch(r=r||"Byte"){case"Numeric":e=x(t);break;case"Alphanumeric":e=m(t);break;case"Byte":e=L(t);break;case"Kanji":e=D(t);break;default:throw"mode:"+r}c.push(e),n=null},s.isDark=function(t,r){if(t<0||l<=t||r<0||l<=r)throw t+","+r;return g[t][r]},s.getModuleCount=function(){return l},s.make=function(){if(u<1){for(var t=1;t<40;t++){for(var r=b.getRSBlocks(t,f),e=M(),n=0;n<c.length;n++){var o=c[n];e.put(o.getMode(),4),e.put(o.getLength(),B.getLengthInBits(o.getMode(),t)),o.write(e)}var i=0;for(n=0;n<r.length;n++)i+=r[n].dataCount;if(e.getLengthInBits()<=8*i)break}u=t}a(!1,function(){for(var t=0,r=0,e=0;e<8;e+=1){a(!0,e);var n=B.getLostPoint(s);(0==e||n<t)&&(t=n,r=e)}return r}())},s.createTableTag=function(t,r){t=t||2;var e="";e+='<table style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: "+(r=void 0===r?4*t:r)+"px;",e+='">',e+="<tbody>";for(var n=0;n<s.getModuleCount();n+=1){e+="<tr>";for(var o=0;o<s.getModuleCount();o+=1)e+='<td style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: 0px;",e+=" width: "+t+"px;",e+=" height: "+t+"px;",e+=" background-color: ",e+=s.isDark(n,o)?"#000000":"#ffffff",e+=";",e+='"/>';e+="</tr>"}return e+="</tbody>",e+="</table>"},s.createSvgTag=function(t,r,e,n){var o={};"object"==typeof t&&(t=(o=t).cellSize,r=o.margin,e=o.alt,n=o.title),t=t||2,r=void 0===r?4*t:r,(e="string"==typeof e?{text:e}:e||{}).text=e.text||null,e.id=e.text?e.id||"qrcode-description":null,(n="string"==typeof n?{text:n}:n||{}).text=n.text||null,n.id=n.text?n.id||"qrcode-title":null;var i,a,u,f,c=s.getModuleCount()*t+2*r,g="";for(f="l"+t+",0 0,"+t+" -"+t+",0 0,-"+t+"z ",g+='<svg version="1.1" xmlns="http://www.w3.org/2000/svg"',g+=o.scalable?"":' width="'+c+'px" height="'+c+'px"',g+=' viewBox="0 0 '+c+" "+c+'" ',g+=' preserveAspectRatio="xMinYMin meet"',g+=n.text||e.text?' role="img" aria-labelledby="'+p([n.id,e.id].join(" ").trim())+'"':"",g+=">",g+=n.text?'<title id="'+p(n.id)+'">'+p(n.text)+"</title>":"",g+=e.text?'<description id="'+p(e.id)+'">'+p(e.text)+"</description>":"",g+='<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>',g+='<path d="',a=0;a<s.getModuleCount();a+=1)for(u=a*t+r,i=0;i<s.getModuleCount();i+=1)s.isDark(a,i)&&(g+="M"+(i*t+r)+","+u+f);return g+='" stroke="transparent" fill="black"/>',g+="</svg>"},s.createDataURL=function(o,t){o=o||2,t=void 0===t?4*o:t;var r=s.getModuleCount()*o+2*t,i=t,a=r-t;return I(r,r,function(t,r){if(i<=t&&t<a&&i<=r&&r<a){var e=Math.floor((t-i)/o),n=Math.floor((r-i)/o);return s.isDark(n,e)?0:1}return 1})},s.createImgTag=function(t,r,e){t=t||2,r=void 0===r?4*t:r;var n=s.getModuleCount()*t+2*r,o="";return o+="<img",o+=' src="',o+=s.createDataURL(t,r),o+='"',o+=' width="',o+=n,o+='"',o+=' height="',o+=n,o+='"',e&&(o+=' alt="',o+=p(e),o+='"'),o+="/>"};var p=function(t){for(var r="",e=0;e<t.length;e+=1){var n=t.charAt(e);switch(n){case"<":r+="&lt;";break;case">":r+="&gt;";break;case"&":r+="&amp;";break;case'"':r+="&quot;";break;default:r+=n}}return r};return s.createASCII=function(t,r){if((t=t||1)<2)return function(t){t=void 0===t?2:t;var r,e,n,o,i,a=1*s.getModuleCount()+2*t,u=t,f=a-t,c={"██":"█","█ ":"▀"," █":"▄","  ":" "},g={"██":"▀","█ ":"▀"," █":" ","  ":" "},l="";for(r=0;r<a;r+=2){for(n=Math.floor((r-u)/1),o=Math.floor((r+1-u)/1),e=0;e<a;e+=1)i="█",u<=e&&e<f&&u<=r&&r<f&&s.isDark(n,Math.floor((e-u)/1))&&(i=" "),u<=e&&e<f&&u<=r+1&&r+1<f&&s.isDark(o,Math.floor((e-u)/1))?i+=" ":i+="█",l+=t<1&&f<=r+1?g[i]:c[i];l+="\n"}return a%2&&0<t?l.substring(0,l.length-a-1)+Array(1+a).join("▀"):l.substring(0,l.length-1)}(r);t-=1,r=void 0===r?2*t:r;var e,n,o,i,a=s.getModuleCount()*t+2*r,u=r,f=a-r,c=Array(t+1).join("██"),g=Array(t+1).join("  "),l="",h="";for(e=0;e<a;e+=1){for(o=Math.floor((e-u)/t),h="",n=0;n<a;n+=1)i=1,u<=n&&n<f&&u<=e&&e<f&&s.isDark(o,Math.floor((n-u)/t))&&(i=0),h+=i?c:g;for(o=0;o<t;o+=1)l+=h+"\n"}return l.substring(0,l.length-1)},s.renderTo2dContext=function(t,r){r=r||2;for(var e=s.getModuleCount(),n=0;n<e;n++)for(var o=0;o<e;o++)t.fillStyle=s.isDark(n,o)?"black":"white",t.fillRect(n*r,o*r,r,r)},s}i.stringToBytes=(i.stringToBytesFuncs={default:function(t){for(var r=[],e=0;e<t.length;e+=1){var n=t.charCodeAt(e);r.push(255&n)}return r}}).default,i.createStringToBytes=function(u,f){var i=function(){function t(){var t=r.read();if(-1==t)throw"eof";return t}for(var r=S(u),e=0,n={};;){var o=r.read();if(-1==o)break;var i=t(),a=t()<<8|t();n[String.fromCharCode(o<<8|i)]=a,e+=1}if(e!=f)throw e+" != "+f;return n}(),a="?".charCodeAt(0);return function(t){for(var r=[],e=0;e<t.length;e+=1){var n=t.charCodeAt(e);if(n<128)r.push(n);else{var o=i[t.charAt(e)];"number"==typeof o?(255&o)==o?r.push(o):(r.push(o>>>8),r.push(255&o)):r.push(a)}}return r}};var r,t,a=1,u=2,o=4,f=8,y={L:1,M:0,Q:3,H:2},e=0,n=1,c=2,g=3,l=4,h=5,s=6,v=7,B=(r=[[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50],[6,30,54],[6,32,58],[6,34,62],[6,26,46,66],[6,26,48,70],[6,26,50,74],[6,30,54,78],[6,30,56,82],[6,30,58,86],[6,34,62,90],[6,28,50,72,94],[6,26,50,74,98],[6,30,54,78,102],[6,28,54,80,106],[6,32,58,84,110],[6,30,58,86,114],[6,34,62,90,118],[6,26,50,74,98,122],[6,30,54,78,102,126],[6,26,52,78,104,130],[6,30,56,82,108,134],[6,34,60,86,112,138],[6,30,58,86,114,142],[6,34,62,90,118,146],[6,30,54,78,102,126,150],[6,24,50,76,102,128,154],[6,28,54,80,106,132,158],[6,32,58,84,110,136,162],[6,26,54,82,110,138,166],[6,30,58,86,114,142,170]],(t={}).getBCHTypeInfo=function(t){for(var r=t<<10;0<=d(r)-d(1335);)r^=1335<<d(r)-d(1335);return 21522^(t<<10|r)},t.getBCHTypeNumber=function(t){for(var r=t<<12;0<=d(r)-d(7973);)r^=7973<<d(r)-d(7973);return t<<12|r},t.getPatternPosition=function(t){return r[t-1]},t.getMaskFunction=function(t){switch(t){case e:return function(t,r){return(t+r)%2==0};case n:return function(t,r){return t%2==0};case c:return function(t,r){return r%3==0};case g:return function(t,r){return(t+r)%3==0};case l:return function(t,r){return(Math.floor(t/2)+Math.floor(r/3))%2==0};case h:return function(t,r){return t*r%2+t*r%3==0};case s:return function(t,r){return(t*r%2+t*r%3)%2==0};case v:return function(t,r){return(t*r%3+(t+r)%2)%2==0};default:throw"bad maskPattern:"+t}},t.getErrorCorrectPolynomial=function(t){for(var r=C([1],0),e=0;e<t;e+=1)r=r.multiply(C([1,w.gexp(e)],0));return r},t.getLengthInBits=function(t,r){if(1<=r&&r<10)switch(t){case a:return 10;case u:return 9;case o:case f:return 8;default:throw"mode:"+t}else if(r<27)switch(t){case a:return 12;case u:return 11;case o:return 16;case f:return 10;default:throw"mode:"+t}else{if(!(r<41))throw"type:"+r;switch(t){case a:return 14;case u:return 13;case o:return 16;case f:return 12;default:throw"mode:"+t}}},t.getLostPoint=function(t){for(var r=t.getModuleCount(),e=0,n=0;n<r;n+=1)for(var o=0;o<r;o+=1){for(var i=0,a=t.isDark(n,o),u=-1;u<=1;u+=1)if(!(n+u<0||r<=n+u))for(var f=-1;f<=1;f+=1)o+f<0||r<=o+f||0==u&&0==f||a==t.isDark(n+u,o+f)&&(i+=1);5<i&&(e+=3+i-5)}for(n=0;n<r-1;n+=1)for(o=0;o<r-1;o+=1){var c=0;t.isDark(n,o)&&(c+=1),t.isDark(n+1,o)&&(c+=1),t.isDark(n,o+1)&&(c+=1),t.isDark(n+1,o+1)&&(c+=1),0!=c&&4!=c||(e+=3)}for(n=0;n<r;n+=1)for(o=0;o<r-6;o+=1)t.isDark(n,o)&&!t.isDark(n,o+1)&&t.isDark(n,o+2)&&t.isDark(n,o+3)&&t.isDark(n,o+4)&&!t.isDark(n,o+5)&&t.isDark(n,o+6)&&(e+=40);for(o=0;o<r;o+=1)for(n=0;n<r-6;n+=1)t.isDark(n,o)&&!t.isDark(n+1,o)&&t.isDark(n+2,o)&&t.isDark(n+3,o)&&t.isDark(n+4,o)&&!t.isDark(n+5,o)&&t.isDark(n+6,o)&&(e+=40);var g=0;for(o=0;o<r;o+=1)for(n=0;n<r;n+=1)t.isDark(n,o)&&(g+=1);return e+=Math.abs(100*g/r/r-50)/5*10},t);function d(t){for(var r=0;0!=t;)r+=1,t>>>=1;return r}var w=function(){for(var r=new Array(256),e=new Array(256),t=0;t<8;t+=1)r[t]=1<<t;for(t=8;t<256;t+=1)r[t]=r[t-4]^r[t-5]^r[t-6]^r[t-8];for(t=0;t<255;t+=1)e[r[t]]=t;var n={glog:function(t){if(t<1)throw"glog("+t+")";return e[t]},gexp:function(t){for(;t<0;)t+=255;for(;256<=t;)t-=255;return r[t]}};return n}();function C(n,o){if(void 0===n.length)throw n.length+"/"+o;var r=function(){for(var t=0;t<n.length&&0==n[t];)t+=1;for(var r=new Array(n.length-t+o),e=0;e<n.length-t;e+=1)r[e]=n[e+t];return r}(),i={getAt:function(t){return r[t]},getLength:function(){return r.length},multiply:function(t){for(var r=new Array(i.getLength()+t.getLength()-1),e=0;e<i.getLength();e+=1)for(var n=0;n<t.getLength();n+=1)r[e+n]^=w.gexp(w.glog(i.getAt(e))+w.glog(t.getAt(n)));return C(r,0)},mod:function(t){if(i.getLength()-t.getLength()<0)return i;for(var r=w.glog(i.getAt(0))-w.glog(t.getAt(0)),e=new Array(i.getLength()),n=0;n<i.getLength();n+=1)e[n]=i.getAt(n);for(n=0;n<t.getLength();n+=1)e[n]^=w.gexp(w.glog(t.getAt(n))+r);return C(e,0).mod(t)}};return i}function p(){var e=[],o={writeByte:function(t){e.push(255&t)},writeShort:function(t){o.writeByte(t),o.writeByte(t>>>8)},writeBytes:function(t,r,e){r=r||0,e=e||t.length;for(var n=0;n<e;n+=1)o.writeByte(t[n+r])},writeString:function(t){for(var r=0;r<t.length;r+=1)o.writeByte(t.charCodeAt(r))},toByteArray:function(){return e},toString:function(){var t="";t+="[";for(var r=0;r<e.length;r+=1)0<r&&(t+=","),t+=e[r];return t+="]"}};return o}var k,A,b=(k=[[1,26,19],[1,26,16],[1,26,13],[1,26,9],[1,44,34],[1,44,28],[1,44,22],[1,44,16],[1,70,55],[1,70,44],[2,35,17],[2,35,13],[1,100,80],[2,50,32],[2,50,24],[4,25,9],[1,134,108],[2,67,43],[2,33,15,2,34,16],[2,33,11,2,34,12],[2,86,68],[4,43,27],[4,43,19],[4,43,15],[2,98,78],[4,49,31],[2,32,14,4,33,15],[4,39,13,1,40,14],[2,121,97],[2,60,38,2,61,39],[4,40,18,2,41,19],[4,40,14,2,41,15],[2,146,116],[3,58,36,2,59,37],[4,36,16,4,37,17],[4,36,12,4,37,13],[2,86,68,2,87,69],[4,69,43,1,70,44],[6,43,19,2,44,20],[6,43,15,2,44,16],[4,101,81],[1,80,50,4,81,51],[4,50,22,4,51,23],[3,36,12,8,37,13],[2,116,92,2,117,93],[6,58,36,2,59,37],[4,46,20,6,47,21],[7,42,14,4,43,15],[4,133,107],[8,59,37,1,60,38],[8,44,20,4,45,21],[12,33,11,4,34,12],[3,145,115,1,146,116],[4,64,40,5,65,41],[11,36,16,5,37,17],[11,36,12,5,37,13],[5,109,87,1,110,88],[5,65,41,5,66,42],[5,54,24,7,55,25],[11,36,12,7,37,13],[5,122,98,1,123,99],[7,73,45,3,74,46],[15,43,19,2,44,20],[3,45,15,13,46,16],[1,135,107,5,136,108],[10,74,46,1,75,47],[1,50,22,15,51,23],[2,42,14,17,43,15],[5,150,120,1,151,121],[9,69,43,4,70,44],[17,50,22,1,51,23],[2,42,14,19,43,15],[3,141,113,4,142,114],[3,70,44,11,71,45],[17,47,21,4,48,22],[9,39,13,16,40,14],[3,135,107,5,136,108],[3,67,41,13,68,42],[15,54,24,5,55,25],[15,43,15,10,44,16],[4,144,116,4,145,117],[17,68,42],[17,50,22,6,51,23],[19,46,16,6,47,17],[2,139,111,7,140,112],[17,74,46],[7,54,24,16,55,25],[34,37,13],[4,151,121,5,152,122],[4,75,47,14,76,48],[11,54,24,14,55,25],[16,45,15,14,46,16],[6,147,117,4,148,118],[6,73,45,14,74,46],[11,54,24,16,55,25],[30,46,16,2,47,17],[8,132,106,4,133,107],[8,75,47,13,76,48],[7,54,24,22,55,25],[22,45,15,13,46,16],[10,142,114,2,143,115],[19,74,46,4,75,47],[28,50,22,6,51,23],[33,46,16,4,47,17],[8,152,122,4,153,123],[22,73,45,3,74,46],[8,53,23,26,54,24],[12,45,15,28,46,16],[3,147,117,10,148,118],[3,73,45,23,74,46],[4,54,24,31,55,25],[11,45,15,31,46,16],[7,146,116,7,147,117],[21,73,45,7,74,46],[1,53,23,37,54,24],[19,45,15,26,46,16],[5,145,115,10,146,116],[19,75,47,10,76,48],[15,54,24,25,55,25],[23,45,15,25,46,16],[13,145,115,3,146,116],[2,74,46,29,75,47],[42,54,24,1,55,25],[23,45,15,28,46,16],[17,145,115],[10,74,46,23,75,47],[10,54,24,35,55,25],[19,45,15,35,46,16],[17,145,115,1,146,116],[14,74,46,21,75,47],[29,54,24,19,55,25],[11,45,15,46,46,16],[13,145,115,6,146,116],[14,74,46,23,75,47],[44,54,24,7,55,25],[59,46,16,1,47,17],[12,151,121,7,152,122],[12,75,47,26,76,48],[39,54,24,14,55,25],[22,45,15,41,46,16],[6,151,121,14,152,122],[6,75,47,34,76,48],[46,54,24,10,55,25],[2,45,15,64,46,16],[17,152,122,4,153,123],[29,74,46,14,75,47],[49,54,24,10,55,25],[24,45,15,46,46,16],[4,152,122,18,153,123],[13,74,46,32,75,47],[48,54,24,14,55,25],[42,45,15,32,46,16],[20,147,117,4,148,118],[40,75,47,7,76,48],[43,54,24,22,55,25],[10,45,15,67,46,16],[19,148,118,6,149,119],[18,75,47,31,76,48],[34,54,24,34,55,25],[20,45,15,61,46,16]],(A={}).getRSBlocks=function(t,r){var e=function(t,r){switch(r){case y.L:return k[4*(t-1)+0];case y.M:return k[4*(t-1)+1];case y.Q:return k[4*(t-1)+2];case y.H:return k[4*(t-1)+3];default:return}}(t,r);if(void 0===e)throw"bad rs block @ typeNumber:"+t+"/errorCorrectionLevel:"+r;for(var n,o,i=e.length/3,a=[],u=0;u<i;u+=1)for(var f=e[3*u+0],c=e[3*u+1],g=e[3*u+2],l=0;l<f;l+=1)a.push((n=g,o=void 0,(o={}).totalCount=c,o.dataCount=n,o));return a},A),M=function(){var e=[],n=0,o={getBuffer:function(){return e},getAt:function(t){var r=Math.floor(t/8);return 1==(e[r]>>>7-t%8&1)},put:function(t,r){for(var e=0;e<r;e+=1)o.putBit(1==(t>>>r-e-1&1))},getLengthInBits:function(){return n},putBit:function(t){var r=Math.floor(n/8);e.length<=r&&e.push(0),t&&(e[r]|=128>>>n%8),n+=1}};return o},x=function(t){var r=a,n=t,e={getMode:function(){return r},getLength:function(t){return n.length},write:function(t){for(var r=n,e=0;e+2<r.length;)t.put(o(r.substring(e,e+3)),10),e+=3;e<r.length&&(r.length-e==1?t.put(o(r.substring(e,e+1)),4):r.length-e==2&&t.put(o(r.substring(e,e+2)),7))}},o=function(t){for(var r=0,e=0;e<t.length;e+=1)r=10*r+i(t.charAt(e));return r},i=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);throw"illegal char :"+t};return e},m=function(t){var r=u,n=t,e={getMode:function(){return r},getLength:function(t){return n.length},write:function(t){for(var r=n,e=0;e+1<r.length;)t.put(45*o(r.charAt(e))+o(r.charAt(e+1)),11),e+=2;e<r.length&&t.put(o(r.charAt(e)),6)}},o=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);if("A"<=t&&t<="Z")return t.charCodeAt(0)-"A".charCodeAt(0)+10;switch(t){case" ":return 36;case"$":return 37;case"%":return 38;case"*":return 39;case"+":return 40;case"-":return 41;case".":return 42;case"/":return 43;case":":return 44;default:throw"illegal char :"+t}};return e},L=function(t){var r=o,e=i.stringToBytes(t),n={getMode:function(){return r},getLength:function(t){return e.length},write:function(t){for(var r=0;r<e.length;r+=1)t.put(e[r],8)}};return n},D=function(t){var r=f,e=i.stringToBytesFuncs.SJIS;if(!e)throw"sjis not supported.";!function(){var t=e("友");if(2!=t.length||38726!=(t[0]<<8|t[1]))throw"sjis not supported."}();var o=e(t),n={getMode:function(){return r},getLength:function(t){return~~(o.length/2)},write:function(t){for(var r=o,e=0;e+1<r.length;){var n=(255&r[e])<<8|255&r[e+1];if(33088<=n&&n<=40956)n-=33088;else{if(!(57408<=n&&n<=60351))throw"illegal char at "+(e+1)+"/"+n;n-=49472}n=192*(n>>>8&255)+(255&n),t.put(n,13),e+=2}if(e<r.length)throw"illegal char at "+(e+1)}};return n},S=function(t){var e=t,n=0,o=0,i=0,r={read:function(){for(;i<8;){if(n>=e.length){if(0==i)return-1;throw"unexpected end of file./"+i}var t=e.charAt(n);if(n+=1,"="==t)return i=0,-1;t.match(/^\s$/)||(o=o<<6|a(t.charCodeAt(0)),i+=6)}var r=o>>>i-8&255;return i-=8,r}},a=function(t){if(65<=t&&t<=90)return t-65;if(97<=t&&t<=122)return t-97+26;if(48<=t&&t<=57)return t-48+52;if(43==t)return 62;if(47==t)return 63;throw"c:"+t};return r},I=function(t,r,e){for(var n=function(t,r){var n=t,o=r,l=new Array(t*r),e={setPixel:function(t,r,e){l[r*n+t]=e},write:function(t){t.writeString("GIF87a"),t.writeShort(n),t.writeShort(o),t.writeByte(128),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(255),t.writeByte(255),t.writeByte(255),t.writeString(","),t.writeShort(0),t.writeShort(0),t.writeShort(n),t.writeShort(o),t.writeByte(0);var r=i(2);t.writeByte(2);for(var e=0;255<r.length-e;)t.writeByte(255),t.writeBytes(r,e,255),e+=255;t.writeByte(r.length-e),t.writeBytes(r,e,r.length-e),t.writeByte(0),t.writeString(";")}},i=function(t){for(var r=1<<t,e=1+(1<<t),n=t+1,o=h(),i=0;i<r;i+=1)o.add(String.fromCharCode(i));o.add(String.fromCharCode(r)),o.add(String.fromCharCode(e));var a=p(),u=function(t){var e=t,n=0,o=0,r={write:function(t,r){if(t>>>r!=0)throw"length over";for(;8<=n+r;)e.writeByte(255&(t<<n|o)),r-=8-n,t>>>=8-n,n=o=0;o|=t<<n,n+=r},flush:function(){0<n&&e.writeByte(o)}};return r}(a);u.write(r,n);var f=0,c=String.fromCharCode(l[f]);for(f+=1;f<l.length;){var g=String.fromCharCode(l[f]);f+=1,o.contains(c+g)?c+=g:(u.write(o.indexOf(c),n),o.size()<4095&&(o.size()==1<<n&&(n+=1),o.add(c+g)),c=g)}return u.write(o.indexOf(c),n),u.write(e,n),u.flush(),a.toByteArray()},h=function(){var r={},e=0,n={add:function(t){if(n.contains(t))throw"dup key:"+t;r[t]=e,e+=1},size:function(){return e},indexOf:function(t){return r[t]},contains:function(t){return void 0!==r[t]}};return n};return e}(t,r),o=0;o<r;o+=1)for(var i=0;i<t;i+=1)n.setPixel(i,o,e(i,o));var a=p();n.write(a);for(var u=function(){function e(t){a+=String.fromCharCode(r(63&t))}var n=0,o=0,i=0,a="",t={},r=function(t){if(t<0);else{if(t<26)return 65+t;if(t<52)return t-26+97;if(t<62)return t-52+48;if(62==t)return 43;if(63==t)return 47}throw"n:"+t};return t.writeByte=function(t){for(n=n<<8|255&t,o+=8,i+=1;6<=o;)e(n>>>o-6),o-=6},t.flush=function(){if(0<o&&(e(n<<6-o),o=n=0),i%3!=0)for(var t=3-i%3,r=0;r<t;r+=1)a+="="},t.toString=function(){return a},t}(),f=a.toByteArray(),c=0;c<f.length;c+=1)u.writeByte(f[c]);return u.flush(),"data:image/gif;base64,"+u};return i}();qrcode.stringToBytesFuncs["UTF-8"]=function(t){return function(t){for(var r=[],e=0;e<t.length;e++){var n=t.charCodeAt(e);n<128?r.push(n):n<2048?r.push(192|n>>6,128|63&n):n<55296||57344<=n?r.push(224|n>>12,128|n>>6&63,128|63&n):(e++,n=65536+((1023&n)<<10|1023&t.charCodeAt(e)),r.push(240|n>>18,128|n>>12&63,128|n>>6&63,128|63&n))}return r}(t)},function(t){"function"==typeof define&&define.amd?define([],t):"object"==typeof exports&&(module.exports=t())}(function(){return qrcode});
+</script>
+<script>
+(function(){
+"use strict";
+var $ = function(id){ return document.getElementById(id); };
+
+if (new URLSearchParams(window.location.search).get("embed") === "1") {
+  document.body.classList.add("embed");
+}
+if (typeof qrcode !== "undefined" && qrcode.stringToBytesFuncs && qrcode.stringToBytesFuncs["UTF-8"]) {
+  qrcode.stringToBytes = qrcode.stringToBytesFuncs["UTF-8"];
+}
+
+var TYPE_NAMES = { link:"Link/Teks", wifi:"WiFi", wa:"WhatsApp", email:"Email", tel:"Telepon", sms:"SMS" };
+var state = { type:"link", payload:"", label:"", valid:false };
+
+/* ---------- Util ---------- */
+function trim(v){ return (v || "").trim(); }
+function escapeWifi(s){ return s.replace(/([\\;,:"])/g, "\\$1"); }
+function escapeXml(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+
+function normalizeID(raw){
+  var d = (raw || "").replace(/\D/g, "");
+  if (!d) return "";
+  if (d.indexOf("62") === 0) return d;
+  if (d.charAt(0) === "0") return "62" + d.slice(1);
+  if (d.charAt(0) === "8") return "62" + d;
+  return d;
+}
+function phoneValid(digits){ return digits.length >= 10 && digits.length <= 15; }
+
+function luminance(hex){
+  var h = hex.replace("#","");
+  if (h.length === 3) h = h[0]+h[0]+h[1]+h[1]+h[2]+h[2];
+  var r = parseInt(h.substr(0,2),16)/255, g = parseInt(h.substr(2,2),16)/255, b = parseInt(h.substr(4,2),16)/255;
+  function f(c){ return c <= 0.03928 ? c/12.92 : Math.pow((c+0.055)/1.055, 2.4); }
+  return 0.2126*f(r) + 0.7152*f(g) + 0.0722*f(b);
+}
+
+var toastTimer = null;
+function toast(msg){
+  var t = $("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 2600);
+}
+
+function copyText(text, okMsg){
+  function fallback(){
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); toast(okMsg); }
+    catch(e){ toast("Gagal menyalin, salin manual ya."); }
+    document.body.removeChild(ta);
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(function(){ toast(okMsg); }, fallback);
+  } else { fallback(); }
+}
+
+function downloadBlob(blob, filename){
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement("a");
+  a.href = url; a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
+}
+
+/* ---------- Isi QR per jenis ---------- */
+function buildPayload(){
+  var type = state.type;
+  if (type === "link") {
+    var text = trim($("linkText").value);
+    $("linkCount").innerHTML = text ? text.length + " karakter" : "";
+    if (!text) return { valid:false, msg:"Tulis link atau teks dulu, QR akan muncul di sini." };
+    var payload = text;
+    if (!/\s/.test(text) && !/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(text) && /^[\w-]+(\.[\w-]+)+/.test(text)) {
+      payload = "https://" + text;
+    }
+    var label = payload.length > 48 ? payload.slice(0,48) + "…" : payload;
+    return { valid:true, payload:payload, label:label };
+  }
+  if (type === "wifi") {
+    var ssid = trim($("wifiSsid").value);
+    var sec = $("wifiSecurity").value;
+    var pass = $("wifiPass").value;
+    $("wifiPass").disabled = (sec === "nopass");
+    if (!ssid) return { valid:false, msg:"Isi nama WiFi (SSID) dulu, QR akan muncul di sini." };
+    if (sec !== "nopass" && !pass) return { valid:false, msg:"Isi password WiFi, atau pilih jenis keamanan \u201CTanpa password\u201D." };
+    var p = "WIFI:T:" + sec + ";S:" + escapeWifi(ssid) + ";";
+    if (sec !== "nopass") p += "P:" + escapeWifi(pass) + ";";
+    if ($("wifiHidden").checked) p += "H:true;";
+    p += ";";
+    return { valid:true, payload:p, label:"WiFi: " + ssid };
+  }
+  if (type === "wa") {
+    var num = normalizeID($("waNumber").value);
+    $("waFormatted").innerHTML = num ? "Nomor tujuan: <b>+" + num + "</b>" : "";
+    if (!num) return { valid:false, msg:"Isi nomor WhatsApp dulu, QR akan muncul di sini." };
+    if (!phoneValid(num)) return { valid:false, msg:"Nomor WhatsApp sepertinya kurang lengkap. Periksa lagi ya." };
+    var msg = trim($("waMessage").value);
+    var url = "https://wa.me/" + num + (msg ? "?text=" + encodeURIComponent(msg) : "");
+    return { valid:true, payload:url, label:"WhatsApp +" + num };
+  }
+  if (type === "email") {
+    var to = trim($("emailTo").value);
+    if (!to) return { valid:false, msg:"Isi alamat email tujuan dulu, QR akan muncul di sini." };
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(to)) return { valid:false, msg:"Alamat email sepertinya belum benar. Contoh: nama@email.com" };
+    var params = [];
+    if (trim($("emailSubject").value)) params.push("subject=" + encodeURIComponent(trim($("emailSubject").value)));
+    if (trim($("emailBody").value)) params.push("body=" + encodeURIComponent(trim($("emailBody").value)));
+    return { valid:true, payload:"mailto:" + to + (params.length ? "?" + params.join("&") : ""), label:"Email: " + to };
+  }
+  if (type === "tel") {
+    var tnum = normalizeID($("telNumber").value);
+    $("telFormatted").innerHTML = tnum ? "Nomor tujuan: <b>+" + tnum + "</b>" : "";
+    if (!tnum) return { valid:false, msg:"Isi nomor telepon dulu, QR akan muncul di sini." };
+    if (!phoneValid(tnum)) return { valid:false, msg:"Nomor telepon sepertinya kurang lengkap. Periksa lagi ya." };
+    return { valid:true, payload:"tel:+" + tnum, label:"Telepon +" + tnum };
+  }
+  if (type === "sms") {
+    var snum = normalizeID($("smsNumber").value);
+    $("smsFormatted").innerHTML = snum ? "Nomor tujuan: <b>+" + snum + "</b>" : "";
+    if (!snum) return { valid:false, msg:"Isi nomor tujuan SMS dulu, QR akan muncul di sini." };
+    if (!phoneValid(snum)) return { valid:false, msg:"Nomor SMS sepertinya kurang lengkap. Periksa lagi ya." };
+    var smsg = trim($("smsMessage").value);
+    return { valid:true, payload:"SMSTO:+" + snum + (smsg ? ":" + smsg : ""), label:"SMS +" + snum };
+  }
+  return { valid:false, msg:"" };
+}
+
+/* ---------- Gambar QR ---------- */
+function makeModules(payload, ecc){
+  var qr = qrcode(0, ecc);
+  qr.addData(payload);
+  qr.make();
+  return qr;
+}
+
+function layout(W){
+  var captionOn = $("showCaption").checked && trim($("captionText").value) !== "";
+  var style = $("frameStyle").value;
+  if (style === "banner" && !captionOn) style = "none";
+  var pad = style === "box" ? Math.round(W * 0.045) : 0;
+  var qrW = W - pad * 2;
+  var captionH = captionOn ? Math.round(W * 0.17) : 0;
+  var H = pad + qrW + captionH + (style === "box" ? pad : 0);
+  return { W:W, H:H, pad:pad, qrW:qrW, captionH:captionH, captionOn:captionOn, style:style };
+}
+
+function captionColorOnBanner(fg){
+  return luminance(fg) > 0.45 ? "#111111" : "#ffffff";
+}
+
+function roundRectPath(ctx, x, y, w, h, r){
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+
+function drawToCanvas(canvas, W){
+  var fg = $("fgColor").value, bg = $("bgColor").value;
+  var transparent = $("bgTransparent").checked;
+  var ecc = $("eccSelect").value;
+  var qr = makeModules(state.payload, ecc);
+  var n = qr.getModuleCount();
+  var L = layout(W);
+  canvas.width = L.W; canvas.height = L.H;
+  var ctx = canvas.getContext("2d");
+  ctx.clearRect(0, 0, L.W, L.H);
+  if (!transparent) { ctx.fillStyle = bg; ctx.fillRect(0, 0, L.W, L.H); }
+
+  var quiet = 4, total = n + quiet * 2;
+  var ms = L.qrW / total;
+  ctx.fillStyle = fg;
+  for (var r = 0; r < n; r++) {
+    for (var c = 0; c < n; c++) {
+      if (qr.isDark(r, c)) {
+        ctx.fillRect(L.pad + (c + quiet) * ms, L.pad + (r + quiet) * ms, ms + 0.6, ms + 0.6);
+      }
+    }
+  }
+
+  if (L.captionOn) {
+    var text = trim($("captionText").value);
+    var capY = L.pad + L.qrW;
+    var fontSize = W * 0.058;
+    ctx.font = "800 " + fontSize + "px 'Plus Jakarta Sans', Arial, sans-serif";
+    while (ctx.measureText(text).width > W * 0.88 && fontSize > W * 0.02) {
+      fontSize *= 0.92;
+      ctx.font = "800 " + fontSize + "px 'Plus Jakarta Sans', Arial, sans-serif";
+    }
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    if (L.style === "banner") {
+      ctx.fillStyle = fg;
+      ctx.fillRect(0, capY, L.W, L.captionH);
+      ctx.fillStyle = transparent ? captionColorOnBanner(fg) : bg;
+      if (Math.abs(luminance(ctx.fillStyle) - luminance(fg)) < 0.12) ctx.fillStyle = captionColorOnBanner(fg);
+    } else {
+      ctx.fillStyle = fg;
+    }
+    ctx.fillText(text, L.W / 2, capY + L.captionH / 2 + fontSize * 0.04);
+  }
+
+  if (L.style === "box") {
+    ctx.strokeStyle = fg;
+    ctx.lineWidth = Math.max(3, W * 0.012);
+    var inset = ctx.lineWidth / 2 + 1;
+    roundRectPath(ctx, inset, inset, L.W - inset * 2, L.H - inset * 2, W * 0.04);
+    ctx.stroke();
+  }
+  return L;
+}
+
+function buildSvg(){
+  var W = 1024;
+  var fg = $("fgColor").value, bg = $("bgColor").value;
+  var transparent = $("bgTransparent").checked;
+  var qr = makeModules(state.payload, $("eccSelect").value);
+  var n = qr.getModuleCount();
+  var L = layout(W);
+  var quiet = 4, total = n + quiet * 2;
+  var ms = L.qrW / total;
+  function num(v){ return Math.round(v * 100) / 100; }
+
+  var d = "";
+  for (var r = 0; r < n; r++) {
+    var c = 0;
+    while (c < n) {
+      if (qr.isDark(r, c)) {
+        var start = c;
+        while (c < n && qr.isDark(r, c)) c++;
+        var x = L.pad + (start + quiet) * ms, y = L.pad + (r + quiet) * ms;
+        var w = (c - start) * ms;
+        d += "M" + num(x) + " " + num(y) + "h" + num(w) + "v" + num(ms) + "h" + num(-w) + "Z";
+      } else { c++; }
+    }
+  }
+
+  var parts = [];
+  parts.push('<svg xmlns="http://www.w3.org/2000/svg" width="' + L.W + '" height="' + L.H + '" viewBox="0 0 ' + L.W + " " + L.H + '">');
+  if (!transparent) parts.push('<rect width="' + L.W + '" height="' + L.H + '" fill="' + bg + '"/>');
+  parts.push('<path d="' + d + '" fill="' + fg + '"/>');
+
+  if (L.captionOn) {
+    var text = trim($("captionText").value);
+    var capY = L.pad + L.qrW;
+    var fontSize = Math.min(W * 0.058, (W * 0.88) / Math.max(1, text.length * 0.62));
+    var fill = fg;
+    if (L.style === "banner") {
+      parts.push('<rect x="0" y="' + capY + '" width="' + L.W + '" height="' + L.captionH + '" fill="' + fg + '"/>');
+      fill = transparent ? captionColorOnBanner(fg) : bg;
+      if (Math.abs(luminance(fill) - luminance(fg)) < 0.12) fill = captionColorOnBanner(fg);
+    }
+    parts.push('<text x="' + (L.W / 2) + '" y="' + num(capY + L.captionH / 2) + '" font-family="Arial, Helvetica, sans-serif" font-weight="bold" font-size="' + num(fontSize) + '" fill="' + fill + '" text-anchor="middle" dominant-baseline="central">' + escapeXml(text) + "</text>");
+  }
+  if (L.style === "box") {
+    var lw = Math.max(3, W * 0.012), inset = lw / 2 + 1;
+    parts.push('<rect x="' + num(inset) + '" y="' + num(inset) + '" width="' + num(L.W - inset * 2) + '" height="' + num(L.H - inset * 2) + '" rx="' + num(W * 0.04) + '" fill="none" stroke="' + fg + '" stroke-width="' + num(lw) + '"/>');
+  }
+  parts.push("</svg>");
+  return parts.join("\n");
+}
+
+/* ---------- Perbarui pratinjau ---------- */
+function displayPayload(payload){
+  if (state.type === "wifi") {
+    return payload.replace(/P:(?:\\.|[^;])*/, "P:••••••");
+  }
+  return payload;
+}
+
+function update(){
+  var res = buildPayload();
+  state.valid = !!res.valid;
+  state.payload = res.payload || "";
+  state.label = res.label || "";
+
+  var canvas = $("qrCanvas"), empty = $("qrEmpty"), err = $("qrError");
+  err.hidden = true;
+
+  if (!state.valid) {
+    canvas.hidden = true;
+    empty.hidden = false;
+    $("qrEmptyText").textContent = res.msg || "Isi formulir, QR akan muncul di sini.";
+    $("payloadText").textContent = "—";
+  } else {
+    try {
+      drawToCanvas(canvas, 640);
+      canvas.hidden = false;
+      empty.hidden = true;
+      $("payloadText").textContent = displayPayload(state.payload) +
+        (state.type === "wifi" && $("wifiSecurity").value !== "nopass" ? "  (password disembunyikan di tampilan)" : "");
+    } catch (e) {
+      state.valid = false;
+      canvas.hidden = true;
+      empty.hidden = false;
+      $("qrEmptyText").textContent = "Isi QR terlalu panjang.";
+      err.hidden = false;
+      err.textContent = "Isi terlalu panjang untuk satu QR Code. Persingkat teksnya, atau turunkan tingkat koreksi error.";
+      $("payloadText").textContent = displayPayload(state.payload);
+    }
+  }
+
+  var fg = $("fgColor").value, bg = $("bgColor").value;
+  $("fgHex").textContent = fg.toUpperCase();
+  $("bgHex").textContent = bg.toUpperCase();
+  $("contrastWarn").hidden = $("bgTransparent").checked ||
+    Math.abs(luminance(fg) - luminance(bg)) >= 0.18;
+
+  syncSwatches();
+  ["downloadPng","downloadSvg","copyPayload","saveHistory"].forEach(function(id){
+    $(id).disabled = !state.valid;
+  });
+}
+
+function syncSwatches(){
+  var fg = $("fgColor").value.toLowerCase(), bg = $("bgColor").value.toLowerCase();
+  Array.prototype.forEach.call(document.querySelectorAll("#fgSwatches .swatch"), function(b){
+    b.classList.toggle("active", b.getAttribute("data-fg").toLowerCase() === fg);
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("#bgSwatches .swatch"), function(b){
+    b.classList.toggle("active", b.getAttribute("data-bg").toLowerCase() === bg);
+  });
+}
+
+/* ---------- Tab & contoh ---------- */
+function switchTab(type){
+  state.type = type;
+  Array.prototype.forEach.call(document.querySelectorAll(".tab"), function(t){
+    t.setAttribute("aria-selected", t.getAttribute("data-type") === type ? "true" : "false");
+  });
+  Array.prototype.forEach.call(document.querySelectorAll(".panel"), function(p){
+    p.hidden = p.getAttribute("data-panel") !== type;
+  });
+  update();
+}
+Array.prototype.forEach.call(document.querySelectorAll(".tab"), function(t){
+  t.addEventListener("click", function(){ switchTab(t.getAttribute("data-type")); });
+});
+
+var EXAMPLES = {
+  link:  function(){ $("linkText").value = "https://devxyz123.blogspot.com"; },
+  wifi:  function(){ $("wifiSsid").value = "WiFi Rumah Saya"; $("wifiPass").value = "password123"; $("wifiSecurity").value = "WPA"; $("wifiHidden").checked = false; },
+  wa:    function(){ $("waNumber").value = "0812 3456 7890"; $("waMessage").value = "Halo, saya ingin bertanya tentang produk Anda."; },
+  email: function(){ $("emailTo").value = "nama@email.com"; $("emailSubject").value = "Halo"; $("emailBody").value = "Halo, saya ingin bertanya."; },
+  tel:   function(){ $("telNumber").value = "0812 3456 7890"; },
+  sms:   function(){ $("smsNumber").value = "0812 3456 7890"; $("smsMessage").value = "Halo, saya ingin memesan."; }
+};
+Array.prototype.forEach.call(document.querySelectorAll("[data-example]"), function(b){
+  b.addEventListener("click", function(){
+    EXAMPLES[b.getAttribute("data-example")]();
+    update();
+    toast("Contoh isi dipakai. Ganti dengan data kamu ya.");
+  });
+});
+
+$("togglePass").addEventListener("click", function(){
+  var p = $("wifiPass");
+  p.type = p.type === "password" ? "text" : "password";
+  p.focus();
+});
+
+Array.prototype.forEach.call(document.querySelectorAll("#fgSwatches .swatch"), function(b){
+  b.addEventListener("click", function(){ $("fgColor").value = b.getAttribute("data-fg"); update(); });
+});
+Array.prototype.forEach.call(document.querySelectorAll("#bgSwatches .swatch"), function(b){
+  b.addEventListener("click", function(){ $("bgColor").value = b.getAttribute("data-bg"); $("bgTransparent").checked = false; update(); });
+});
+
+["linkText","wifiSsid","wifiPass","wifiSecurity","wifiHidden","waNumber","waMessage",
+ "emailTo","emailSubject","emailBody","telNumber","smsNumber","smsMessage",
+ "fgColor","bgColor","bgTransparent","sizeSelect","eccSelect","showCaption","captionText","frameStyle"
+].forEach(function(id){
+  $(id).addEventListener("input", update);
+  $(id).addEventListener("change", update);
+});
+
+/* ---------- Riwayat (hanya di perangkat ini) ---------- */
+var HISTORY_KEY = "qr-code-generator-history-v1";
+var historyItems = [];
+try {
+  var rawHist = window.localStorage.getItem(HISTORY_KEY);
+  if (rawHist) historyItems = JSON.parse(rawHist) || [];
+} catch (e) { historyItems = []; }
+
+function persistHistory(){
+  try { window.localStorage.setItem(HISTORY_KEY, JSON.stringify(historyItems)); } catch (e) {}
+}
+
+function snapshotFields(){
+  var t = state.type;
+  if (t === "link") return { linkText: $("linkText").value };
+  if (t === "wifi") return { wifiSsid: $("wifiSsid").value, wifiSecurity: $("wifiSecurity").value, wifiHidden: $("wifiHidden").checked };
+  if (t === "wa") return { waNumber: $("waNumber").value, waMessage: $("waMessage").value };
+  if (t === "email") return { emailTo: $("emailTo").value, emailSubject: $("emailSubject").value, emailBody: $("emailBody").value };
+  if (t === "tel") return { telNumber: $("telNumber").value };
+  if (t === "sms") return { smsNumber: $("smsNumber").value, smsMessage: $("smsMessage").value };
+  return {};
+}
+
+function addToHistory(silent){
+  if (!state.valid) return;
+  var entry = {
+    id: Date.now(),
+    type: state.type,
+    label: state.label,
+    fields: snapshotFields(),
+    ts: Date.now()
+  };
+  historyItems = historyItems.filter(function(h){
+    return !(h.type === entry.type && h.label === entry.label);
+  });
+  historyItems.unshift(entry);
+  historyItems = historyItems.slice(0, 12);
+  persistHistory();
+  renderHistory();
+  if (!silent) toast("QR disimpan ke riwayat perangkat ini.");
+}
+
+function restoreEntry(entry){
+  var f = entry.fields || {};
+  Object.keys(f).forEach(function(id){
+    var el = $(id);
+    if (!el) return;
+    if (el.type === "checkbox") el.checked = !!f[id];
+    else el.value = f[id];
+  });
+  if (entry.type === "wifi") $("wifiPass").value = "";
+  switchTab(entry.type);
+  document.getElementById("alat").scrollIntoView({ behavior:"smooth", block:"start" });
+  if (entry.type === "wifi" && $("wifiSecurity").value !== "nopass") {
+    toast("Masukkan lagi password WiFi (tidak disimpan di riwayat).");
+  } else {
+    toast("QR dari riwayat dimuat lagi.");
+  }
+}
+
+function renderHistory(){
+  var list = $("historyList");
+  list.innerHTML = "";
+  $("historyEmpty").hidden = historyItems.length > 0;
+  $("clearHistory").disabled = historyItems.length === 0;
+  historyItems.forEach(function(entry){
+    var li = document.createElement("li");
+
+    var badge = document.createElement("span");
+    badge.className = "badge";
+    badge.textContent = TYPE_NAMES[entry.type] || entry.type;
+
+    var main = document.createElement("div");
+    main.className = "hist-main";
+    var label = document.createElement("div");
+    label.className = "hist-label";
+    label.textContent = entry.label;
+    var date = document.createElement("div");
+    date.className = "hist-date";
+    try {
+      date.textContent = new Date(entry.ts).toLocaleString("id-ID", { day:"numeric", month:"short", year:"numeric", hour:"2-digit", minute:"2-digit" });
+    } catch (e) { date.textContent = ""; }
+    main.appendChild(label); main.appendChild(date);
+
+    var actions = document.createElement("div");
+    actions.className = "hist-actions";
+    var useBtn = document.createElement("button");
+    useBtn.type = "button"; useBtn.className = "btn ghost";
+    useBtn.textContent = "Pakai Lagi";
+    useBtn.addEventListener("click", function(){ restoreEntry(entry); });
+    var delBtn = document.createElement("button");
+    delBtn.type = "button"; delBtn.className = "btn ghost del";
+    delBtn.textContent = "Hapus";
+    delBtn.addEventListener("click", function(){
+      historyItems = historyItems.filter(function(h){ return h.id !== entry.id; });
+      persistHistory(); renderHistory();
+      toast("Satu riwayat dihapus.");
+    });
+    actions.appendChild(useBtn); actions.appendChild(delBtn);
+
+    li.appendChild(badge); li.appendChild(main); li.appendChild(actions);
+    list.appendChild(li);
+  });
+}
+
+var clearArmed = false, clearTimer = null;
+$("clearHistory").addEventListener("click", function(){
+  if (!historyItems.length) return;
+  if (!clearArmed) {
+    clearArmed = true;
+    this.innerHTML = "Yakin hapus semua?";
+    var btn = this;
+    clearTimer = setTimeout(function(){
+      clearArmed = false;
+      btn.innerHTML = '<svg class="ic sm"><use href="#i-trash"/></svg>Hapus Semua';
+    }, 3000);
+    return;
+  }
+  clearTimeout(clearTimer);
+  clearArmed = false;
+  this.innerHTML = '<svg class="ic sm"><use href="#i-trash"/></svg>Hapus Semua';
+  historyItems = [];
+  persistHistory(); renderHistory();
+  toast("Semua riwayat dihapus dari perangkat ini.");
+});
+
+$("saveHistory").addEventListener("click", function(){ addToHistory(false); });
+
+/* ---------- Unduh & salin ---------- */
+function fileBase(){
+  return "qr-" + state.type;
+}
+$("downloadPng").addEventListener("click", function(){
+  if (!state.valid) return;
+  var size = parseInt($("sizeSelect").value, 10) || 1024;
+  var canvas = document.createElement("canvas");
+  try { drawToCanvas(canvas, size); }
+  catch (e) { toast("Gagal membuat PNG. Persingkat isi QR."); return; }
+  canvas.toBlob(function(blob){
+    if (!blob) { toast("Gagal membuat PNG di browser ini."); return; }
+    downloadBlob(blob, fileBase() + "-" + size + "px.png");
+    addToHistory(true);
+    toast("PNG " + size + " px diunduh.");
+  }, "image/png");
+});
+
+$("downloadSvg").addEventListener("click", function(){
+  if (!state.valid) return;
+  try {
+    var svg = buildSvg();
+    downloadBlob(new Blob([svg], { type:"image/svg+xml;charset=utf-8" }), fileBase() + ".svg");
+    addToHistory(true);
+    toast("SVG diunduh.");
+  } catch (e) { toast("Gagal membuat SVG. Persingkat isi QR."); }
+});
+
+$("copyPayload").addEventListener("click", function(){
+  if (!state.valid) return;
+  copyText(state.payload, "Isi QR disalin.");
+});
+
+/* ---------- Panel Blogspot ---------- */
+function updateIframeCode(){
+  var link = trim($("ghLink").value);
+  var src;
+  if (!link) {
+    src = "[LINK GITHUB QR CODE KAMU]?embed=1";
+  } else {
+    src = link + (link.indexOf("?") === -1 ? "?embed=1" : "&embed=1");
+  }
+  $("iframeCode").value =
+    '<iframe src="' + src + '" width="100%" height="980" style="border:0;max-width:1100px;display:block;margin:0 auto" loading="lazy" title="QR Code Generator"></iframe>';
+}
+$("ghLink").addEventListener("input", updateIframeCode);
+$("copyIframe").addEventListener("click", function(){
+  copyText($("iframeCode").value, "Kode iframe disalin. Tempel di Tampilan HTML Blogger.");
+});
+
+$("downloadHtml").addEventListener("click", function(){
+  var clone = document.documentElement.cloneNode(true);
+  var body = clone.querySelector("body");
+  if (body) body.classList.remove("embed");
+  ["historyList","payloadText","toast"].forEach(function(id){
+    var el = clone.querySelector("#" + id);
+    if (el) { el.textContent = ""; el.removeAttribute("class"); }
+  });
+  ["qrError","contrastWarn"].forEach(function(id){
+    var el = clone.querySelector("#" + id);
+    if (el) { el.textContent = ""; el.setAttribute("hidden", ""); }
+  });
+  Array.prototype.forEach.call(clone.querySelectorAll(".hint-dynamic"), function(el){ el.textContent = ""; });
+  var code = clone.querySelector("#iframeCode");
+  if (code) code.textContent = "";
+  var gh = clone.querySelector("#ghLink");
+  if (gh) gh.removeAttribute("value");
+  var html = "<!doctype html>\n" + clone.outerHTML;
+  downloadBlob(new Blob([html], { type:"text/html;charset=utf-8" }), "index.html");
+  toast("index.html diunduh. Upload ke GitHub Pages ya.");
+});
+
+/* ---------- Mulai ---------- */
+updateIframeCode();
+renderHistory();
+switchTab("link");
+})();
+</script>
+</body>
+</html>
